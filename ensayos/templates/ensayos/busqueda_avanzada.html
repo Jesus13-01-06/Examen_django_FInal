@@ -1,0 +1,42 @@
+{% extends 'ensayos/base.html' %}
+
+{% block contenido %}
+
+<h2>Búsqueda avanzada</h2>
+
+<form method="get">
+   {{ formulario.as_p }}
+   <button type="submit">Buscar</button>
+</form>
+
+<hr>
+
+<h2>Resultados</h2>
+
+{% for ensayo in ensayos %}
+   <article>
+       <h3>{{ ensayo.nombre }}</h3>
+
+       <p><strong>Descripción:</strong> {{ ensayo.descripcion }}</p>
+       <p><strong>Fármaco:</strong> {{ ensayo.farmaco.nombre }}</p>
+       <p><strong>Nivel seguimiento:</strong> {{ ensayo.nivel_seguimiento }}</p>
+       <p><strong>Fecha inicio:</strong> {{ ensayo.fecha_inicio }}</p>
+       <p><strong>Fecha fin:</strong> {{ ensayo.fecha_fin }}</p>
+       <p><strong>Activo:</strong> {{ ensayo.activo }}</p>
+
+       <p><strong>Pacientes:</strong></p>
+       <ul>
+           {% for paciente in ensayo.pacientes.all %}
+               <li>{{ paciente.usuario.username }} - Edad: {{ paciente.edad }}</li>
+           {% empty %}
+               <li>No hay pacientes asignados.</li>
+           {% endfor %}
+       </ul>
+   </article>
+
+   <hr>
+{% empty %}
+   <p>No hay resultados.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'ensayos/base.html' %}
+
+{% block contenido %}
+
+<h2>Eliminar ensayo</h2>
+
+<p>¿Seguro que quieres eliminar el ensayo "{{ ensayo.nombre }}"?</p>
+
+<form method="post">
+   {% csrf_token %}
+   <button type="submit">Sí, eliminar</button>
+</form>
+
+<a href="{% url 'lista_ensayos' %}">Cancelar</a>
+
+{% endblock %}

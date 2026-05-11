@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <title>Gestión de ensayos clínicos</title>
+</head>
+<body>
+
+<header>
+   <h1>Gestión de ensayos clínicos</h1>
+
+   <nav>
+       {% if user.is_authenticated %}
+           <a href="{% url 'lista_ensayos' %}">Listar ensayos</a>
+
+           {% if perms.ensayos.add_ensayoclinico %}
+               <a href="{% url 'crear_ensayo' %}">Crear ensayo</a>
+           {% endif %}
+
+           <a href="{% url 'busqueda_avanzada' %}">Búsqueda avanzada</a>
+
+           <span>Usuario: {{ user.username }}</span>
+
+           {% if user.rol == 1 %}
+               <span>Rol: Investigador</span>
+           {% elif user.rol == 2 %}
+               <span>Rol: Paciente</span>
+           {% endif %}
+
+           <a href="{% url 'logout' %}">Logout</a>
+       {% else %}
+           <a href="{% url 'login' %}">Login</a>
+           <a href="{% url 'registro_investigador' %}">Registro investigador</a>
+           <a href="{% url 'registro_paciente' %}">Registro paciente</a>
+       {% endif %}
+   </nav>
+</header>
+
+<hr>
+
+<main>
+   {% block contenido %}
+   {% endblock %}
+</main>
+
+<hr>
+
+<footer>
+   <p>Examen Django - CRUD y sesiones</p>
+</footer>
+
+</body>
+</html>

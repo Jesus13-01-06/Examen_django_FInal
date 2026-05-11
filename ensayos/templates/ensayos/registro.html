@@ -1,0 +1,13 @@
+{% extends 'ensayos/base.html' %}
+
+{% block contenido %}
+
+<h2>{{ titulo }}</h2>
+
+<form method="post">
+   {% csrf_token %}
+   {{ formulario.as_p }}
+   <button type="submit">Registrarse</button>
+</form>
+
+{% endblock %}
