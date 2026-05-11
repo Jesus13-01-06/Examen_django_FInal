@@ -1,2 +1,179 @@
 [
+{
+    "model": "auth.group",
+    "fields": {
+        "name": "Pacientes",
+        "permissions": [
+            [
+                "view_ensayoclinico",
+                "ensayos",
+                "ensayoclinico"
+            ],
+            [
+                "view_farmaco",
+                "ensayos",
+                "farmaco"
+            ]
+        ]
+    }
+},
+{
+    "model": "auth.group",
+    "fields": {
+        "name": "Investigadores",
+        "permissions": [
+            [
+                "add_ensayoclinico",
+                "ensayos",
+                "ensayoclinico"
+            ],
+            [
+                "change_ensayoclinico",
+                "ensayos",
+                "ensayoclinico"
+            ],
+            [
+                "delete_ensayoclinico",
+                "ensayos",
+                "ensayoclinico"
+            ],
+            [
+                "view_ensayoclinico",
+                "ensayos",
+                "ensayoclinico"
+            ],
+            [
+                "view_farmaco",
+                "ensayos",
+                "farmaco"
+            ],
+            [
+                "view_paciente",
+                "ensayos",
+                "paciente"
+            ]
+        ]
+    }
+},
+{
+    "model": "ensayos.usuario",
+    "fields": {
+        "password": "pbkdf2_sha256$870000$MC3Zuf8YMfVioTikINQ5OF$aTAsOQOF7ax1xhmAE27Xu6dmAj/UNW0jentL6V4qA/Y=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "investigador1",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-05-12T01:48:33.395",
+        "rol": 1,
+        "groups": [
+            [
+                "Investigadores"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "ensayos.usuario",
+    "fields": {
+        "password": "pbkdf2_sha256$870000$NzsxUx3s6XMlveT6G8UHP5$iiSHRiQHjBWDhlD+QLQhnc9N29S/s9SqmKiFri38qS8=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "paciente1",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-05-12T01:48:33.678",
+        "rol": 2,
+        "groups": [
+            [
+                "Pacientes"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "ensayos.usuario",
+    "fields": {
+        "password": "pbkdf2_sha256$870000$KbIWZDiDsrbKQ8XiHNtGUx$J2pBcGlZMZiDk1S0WkG/MpXIDVT+YPUXzfuxsg3TYSM=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "paciente2",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-05-12T01:48:33.969",
+        "rol": 2,
+        "groups": [
+            [
+                "Pacientes"
+            ]
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "ensayos.investigador",
+    "pk": 2,
+    "fields": {
+        "usuario": [
+            "investigador1"
+        ]
+    }
+},
+{
+    "model": "ensayos.paciente",
+    "pk": 4,
+    "fields": {
+        "usuario": [
+            "paciente1"
+        ],
+        "edad": 25
+    }
+},
+{
+    "model": "ensayos.paciente",
+    "pk": 5,
+    "fields": {
+        "usuario": [
+            "paciente2"
+        ],
+        "edad": 40
+    }
+},
+{
+    "model": "ensayos.farmaco",
+    "pk": 3,
+    "fields": {
+        "nombre": "Farmaco Apto",
+        "apto_para_ensayos": true
+    }
+},
+{
+    "model": "ensayos.ensayoclinico",
+    "pk": 2,
+    "fields": {
+        "nombre": "Ensayo de prueba",
+        "descripcion": "Descripcion larga de prueba para superar los cien caracteres necesarios en la validacion del formulario del examen de Django.",
+        "farmaco": 3,
+        "nivel_seguimiento": 5,
+        "fecha_inicio": "2026-05-12",
+        "fecha_fin": "2026-06-11",
+        "activo": true,
+        "creado_por": 2,
+        "pacientes": [
+            4,
+            5
+        ]
+    }
+}
 ]
